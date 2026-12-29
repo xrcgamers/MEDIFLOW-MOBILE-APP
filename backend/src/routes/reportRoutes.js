@@ -15,7 +15,9 @@ const {
 
 const router = express.Router();
 
-const uploadDir = path.join(process.cwd(), "uploads");
+const uploadDir = process.env.VERCEL
+  ? path.join(require("os").tmpdir(), "uploads")
+  : path.join(process.cwd(), "uploads");
 
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
