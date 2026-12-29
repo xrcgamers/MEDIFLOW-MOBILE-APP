@@ -5,5 +5,8 @@ const PORT = Number(process.env.PORT || 5000);
 
 app.listen(PORT, () => {
   console.log(`MediFlow backend running on port ${PORT}`);
-  startAutomationScheduler();
+
+  if (!process.env.VERCEL) {
+    startAutomationScheduler();
+  }
 });
