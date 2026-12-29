@@ -4,7 +4,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 export const AUTH_STORAGE_KEY = "mediflow_auth_token";
 
 const apiClient = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: "https://mediflow-mobile-app-backend.vercel.app/api",
   timeout: 30000,
 });
 
